@@ -17,10 +17,10 @@
     "_comment_pins": "Absolute path to a pin fixture .json file describing the board's GPIO wiring.",
     "rules": "/path/to/rules.txt",
     "_comment_rules": "Absolute path to a plain-text rules file, one rule sentence per line.",
-    "gremlins": "",
-    "_comment_gremlins": "Optional: comma-separated gremlin ids from capabilities output. Omit for all gremlins.",
+    "gremlins": "masher,bouncer",
+    "_comment_gremlins": "Optional: comma-separated gremlin ids (masher, bouncer, stuck, dropout, spike, drifter). Omit the key entirely and only masher runs; the check fails if masher doesn't fit the pin file.",
     "runs": 24,
-    "_comment_runs": "Optional: number of emulated runs per gremlin (default: 24).",
-    "_comment_seed": "Optional integer. Omitting seed uses the example's own built-in seed (or the upload default for custom files), so every run repeats identically. Set only if you need a different campaign seed."
+    "_comment_runs": "Optional: number of emulated runs of the gremlin set (default: 24).",
+    "_comment_seed": "Optional integer. Bundled examples use their own seed; custom firmware defaults to 20261100. The same inputs always give the same result."
   }
 ]
