@@ -1,0 +1,12 @@
+{
+  "name": "hexorcist-watch",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/validate.mjs",
+    "test:props": "node --test scripts/validate.test.mjs"
+  },
+  "devDependencies": {
+    "fast-check": "^3.0.0"
+  }
+}

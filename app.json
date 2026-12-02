@@ -1,0 +1,62 @@
+{
+  "name": "hexorcist-watch",
+  "version": "0.1.0",
+  "displayName": "Hexorcist Watch",
+  "description": "Check ATmega328P firmware with Hexorcist's seeded gremlins from Kiro Crew.",
+  "author": "lainx06",
+  "license": "MIT",
+  "tags": [
+    "firmware",
+    "testing",
+    "embedded"
+  ],
+  "platform": {
+    "os": [
+      "windows",
+      "macos",
+      "linux"
+    ]
+  },
+  "permissions": {
+    "cron": true
+  },
+  "agents": [
+    "agents/gremlin-watch.json"
+  ],
+  "skills": [
+    "skills/hexorcist-check"
+  ],
+  "mcpServers": {
+    "hexorcist": {
+      "command": "node",
+      "args": [
+        "-e",
+        "const p=require('path'),o=require('os'),u=require('url');import(u.pathToFileURL(p.join(o.homedir(),'.kiro','crew','apps','hexorcist-watch','scripts','start-hexorcist.mjs')).href)"
+      ],
+      "env": {}
+    }
+  },
+  "crons": [
+    {
+      "name": "nightly-gremlins",
+      "cron_expr": "0 2 * * *",
+      "enabled": false,
+      "agent": "gremlin-watch",
+      "message": "Read watch.json. For each entry where enabled is true, extract only the check-tool keys (example, fixed, hex, pins, rules, gremlins, runs, seed, runMs) — never pass enabled, name, _comment, or _comment_* keys — then call the hexorcist check tool once per entry. Post one line per entry: <name or path> — <VERDICT>. Use the Verdict word exactly as returned by the tool."
+    }
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "id": "check-firmware",
+        "title": "Check firmware with Hexorcist",
+        "prompt": "Ask me which bundled example (crosswalk, garage, or heartbeat) or .hex file path to check, then run the hexorcist check tool and report the full result."
+      },
+      {
+        "id": "check-crosswalk",
+        "title": "Check the crosswalk example",
+        "prompt": "Use the hexorcist check tool to check the crosswalk example (buggy build). Report the full result including verdict, try count, run count, and move counts exactly as returned by the tool."
+      }
+    ]
+  }
+}
